@@ -18,7 +18,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] CriarProjetoDto dto)
+        public async Task<IActionResult> Register(CriarProjetoDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Titulo) ||
                 string.IsNullOrWhiteSpace(dto.Descricao) ||
@@ -46,7 +46,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProjetoInfoDto>>> GetProjetos([FromQuery] string? titulo, [FromQuery] int? alunoId)
+        public async Task<ActionResult<IEnumerable<ProjetoInfoDto>>> GetProjetos(string? titulo, int? alunoId)
         {
             var projetos = await _context.Projetos
                 .AsNoTracking()
@@ -99,7 +99,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Editar(int id, [FromBody] CriarProjetoDto dto)
+        public async Task<IActionResult> Editar(int id, CriarProjetoDto dto)
         {
             var projeto = await _context.Projetos.FindAsync(id);
 
