@@ -18,7 +18,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] CriarTurmaDto dto)
+        public async Task<IActionResult> Register(CriarTurmaDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Nome))
                 return BadRequest(new { message = "O nome da turma é obrigatório" });
@@ -38,7 +38,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<TurmaInfoDto>>> GetTurmas([FromQuery] string? nome)
+        public async Task<ActionResult<IEnumerable<TurmaInfoDto>>> GetTurmas(string? nome)
         {
             var turmas = await _context.Turmas
                 .AsNoTracking()
@@ -82,7 +82,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Editar(int id, [FromBody] CriarTurmaDto dto)
+        public async Task<IActionResult> Editar(int id, CriarTurmaDto dto)
         {
             var turma = await _context.Turmas.FindAsync(id);
 
