@@ -18,7 +18,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] CriarAlunoDto dto)
+        public async Task<IActionResult> Register(CriarAlunoDto dto)
         {
             if (string.IsNullOrWhiteSpace(dto.Nome) || string.IsNullOrWhiteSpace(dto.Email))
                 return BadRequest(new { message = "Nome e e-mail são obrigatórios" });
@@ -45,8 +45,8 @@ namespace ProjetoFinalPortfolio.Controllers
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<AlunoInfoDto>>> GetAlunos(
-            [FromQuery] string? nome,
-            [FromQuery] int? turmaId)
+            string? nome,
+            int? turmaId)
         {
             var alunos = await _context.Alunos
                 .AsNoTracking()
@@ -93,7 +93,7 @@ namespace ProjetoFinalPortfolio.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Editar(int id, [FromBody] CriarAlunoDto dto)
+        public async Task<IActionResult> Editar(int id, CriarAlunoDto dto)
         {
             var aluno = await _context.Alunos.FindAsync(id);
 
